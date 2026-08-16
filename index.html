@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no" />
+  <meta name="description" content="PILANDU EXPRESS – Epic endless runner game" />
+  <meta name="theme-color" content="#0a0a1a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>PILANDU EXPRESS — Endless Runner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="screen-loading" class="screen active">
+    <div class="loading-content">
+      <div class="loading-logo"><span class="logo-p">PILANDU</span> <span class="logo-e">EXPRESS</span> <span
+          class="logo-icon">⚽</span></div>
+      <div class="loading-sub">Run. Dodge. Survive.</div>
+      <div class="loading-bar-wrap">
+        <div class="loading-bar" id="loading-bar"></div>
+      </div>
+      <div class="loading-pct" id="loading-pct">0%</div>
+    </div>
+  </div>
+
+  <!-- HOME SCREEN -->
+  <div id="screen-home" class="screen">
+    <canvas id="home-canvas" class="home-canvas"></canvas>
+    <div class="home-content">
+      <div class="home-logo"><span class="logo-p">PILANDU</span><br /><span class="logo-e">EXPRESS</span> <span
+          class="logo-icon">⚽</span></div>
+      <div class="home-stats-bar">
+        <div class="hs-item">🏆 <span id="home-best">0</span></div>
+        <div class="hs-item">🪙 <span id="home-coins">0</span></div>
+        <div class="hs-item rank-badge" id="home-rank">🥉 Bronze</div>
+      </div>
+      <button class="btn-play" id="btn-play">▶ PLAY</button>
+      <div class="home-nav">
+        <button class="nav-btn" id="btn-chars"><span>👤</span>Heroes</button>
+        <button class="nav-btn" id="btn-shop"><span>🛒</span>Shop</button>
+        <button class="nav-btn" id="btn-missions"><span>🎯</span>Missions</button>
+        <button class="nav-btn" id="btn-lb"><span>🏆</span>Ranks</button>
+        <button class="nav-btn" id="btn-stats"><span>📊</span>Stats</button>
+        <button class="nav-btn" id="btn-settings"><span>⚙️</span>Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHARACTER SCREEN -->
+  <div id="screen-chars" class="screen">
+    <div class="screen-header">
+      <button class="btn-back" id="back-chars">← BACK</button>
+      <h2 class="screen-title">SELECT HERO</h2>
+      <div class="hdr-coins">🪙 <span id="chars-coins">0</span></div>
+    </div>
+    <div class="char-grid" id="char-grid"></div>
+    <div class="char-detail" id="char-detail">
+      <canvas id="char-canvas" width="180" height="180"></canvas>
+      <div class="char-info-box">
+        <div class="char-name-big" id="char-dname">—</div>
+        <div class="char-stats-row" id="char-dstats"></div>
+        <button class="btn-primary" id="btn-pick-char">SELECT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOP SCREEN -->
+  <div id="screen-shop" class="screen">
+    <div class="screen-header">
+      <button class="btn-back" id="back-shop">← BACK</button>
+      <h2 class="screen-title">SHOP</h2>
+      <div class="hdr-coins">🪙 <span id="shop-coins">0</span></div>
+    </div>
+    <div class="shop-tabs">
+      <button class="s-tab active" data-tab="powerups">Power-ups</button>
+      <button class="s-tab" data-tab="upgrades">Upgrades</button>
+      <button class="s-tab" data-tab="themes">Themes</button>
+    </div>
+    <div class="shop-grid" id="shop-grid"></div>
+  </div>
+
+  <!-- MISSIONS SCREEN -->
+  <div id="screen-missions" class="screen">
+    <div class="screen-header">
+      <button class="btn-back" id="back-missions">← BACK</button>
+      <h2 class="screen-title">MISSIONS</h2>
+      <div class="hdr-coins">🪙 <span id="miss-coins">0</span></div>
+    </div>
+    <div class="mission-tabs">
+      <button class="m-tab active" data-mt="daily">Daily</button>
+      <button class="m-tab" data-mt="weekly">Weekly</button>
+      <button class="m-tab" data-mt="achievements">Achievements</button>
+    </div>
+    <div class="missions-list" id="missions-list"></div>
+  </div>
+
+  <!-- LEADERBOARD SCREEN -->
+  <div id="screen-lb" class="screen">
+    <div class="screen-header">
+      <button class="btn-back" id="back-lb">← BACK</button>
+      <h2 class="screen-title">LEADERBOARD</h2>
+    </div>
+    <div class="lb-my-rank" id="lb-my-rank"></div>
+    <div class="lb-list" id="lb-list"></div>
+  </div>
+
+  <!-- STATS SCREEN -->
+  <div id="screen-stats" class="screen">
+    <div class="screen-header">
+      <button class="btn-back" id="back-stats">← BACK</button>
+      <h2 class="screen-title">STATISTICS</h2>
+    </div>
+    <div class="stats-grid" id="stats-grid"></div>
+  </div>
+
+  <!-- SETTINGS SCREEN -->
+  <div id="screen-settings" class="screen">
+    <div class="screen-header">
+      <button class="btn-back" id="back-settings">← BACK</button>
+      <h2 class="screen-title">SETTINGS</h2>
+    </div>
+    <div class="settings-body">
+      <div class="setting-row"><span>Music</span><label class="toggle"><input type="checkbox" id="s-music"
+            checked /><span class="slider"></span></label></div>
+      <div class="setting-row"><span>Sound FX</span><label class="toggle"><input type="checkbox" id="s-sfx"
+            checked /><span class="slider"></span></label></div>
+      <div class="setting-row"><span>Vibration</span><label class="toggle"><input type="checkbox" id="s-vib"
+            checked /><span class="slider"></span></label></div>
+      <div class="setting-row"><span>Particles</span><label class="toggle"><input type="checkbox" id="s-particles"
+            checked /><span class="slider"></span></label></div>
+      <div class="setting-row"><span>Music Vol</span><input type="range" id="s-mvol" min="0" max="100" value="60"
+          class="range-slider" /></div>
+      <div class="setting-row"><span>SFX Vol</span><input type="range" id="s-svol" min="0" max="100" value="80"
+          class="range-slider" /></div>
+      <div class="setting-row"><span>Quality</span>
+        <select id="s-quality" class="s-select">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+      <div class="setting-row"><button class="btn-danger" id="btn-reset">⚠ Reset All Data</button></div>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="screen-game" class="screen">
+    <canvas id="game-canvas"></canvas>
+    <div id="hud">
+      <div class="hud-left">
+        <div class="hud-block">
+          <div class="hud-lbl">SCORE</div>
+          <div class="hud-val" id="hud-score">0</div>
+        </div>
+        <div class="hud-block">
+          <div class="hud-lbl">DIST</div>
+          <div class="hud-val" id="hud-dist">0m</div>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div id="hud-combo" class="hud-combo"></div>
+        <div id="hud-powerup" class="hud-powerup-bar"></div>
+      </div>
+      <div class="hud-right">
+        <div class="hud-coins-display">🪙 <span id="hud-coins">0</span></div>
+        <div id="hud-lives">❤️❤️❤️</div>
+        <button class="btn-pause-hud" id="btn-pause">⏸</button>
+      </div>
+    </div>
+    <div id="swipe-zone"></div>
+    <div id="mobile-btns">
+      <button class="mob-btn" id="mob-roll">⬇ ROLL</button>
+      <button class="mob-btn" id="mob-jump">⬆ JUMP</button>
+    </div>
+  </div>
+
+  <!-- PAUSE OVERLAY -->
+  <div id="screen-pause" class="screen overlay">
+    <div class="overlay-box">
+      <div class="loading-logo" style="font-size: 2rem; margin-bottom: 10px;"><span class="logo-p">PILANDU</span> <span
+          class="logo-e">EXPRESS</span> <span class="logo-icon">⚽</span></div>
+      <h2 class="ov-title">PAUSED</h2>
+      <div class="ov-score" id="pause-score">Score: 0</div>
+      <button class="btn-primary" id="btn-resume">▶ RESUME</button>
+      <button class="btn-secondary" id="btn-restart-p">↺ RESTART</button>
+      <button class="btn-ghost" id="btn-home-p">⌂ HOME</button>
+    </div>
+  </div>
+
+  <!-- GAME OVER OVERLAY (CINEMATIC) -->
+  <div id="screen-gameover" class="screen cinematic-overlay">
+    <div class="stadium-bg"></div>
+    <div class="confetti-layer"></div>
+    <div class="cinematic-character-wrap">
+    ?
+    </div>
+    
+    <div class="cinematic-go-box slide-up">
+      <div class="cinematic-title" id="go-title">SUIII... PILANDU LOST!</div>
+      <div class="cinematic-stats">
+        <div class="cinematic-stat"><span>🏆 World Cups</span><strong id="go-coins">0</strong></div>
+        <div class="cinematic-stat"><span>⭐ Score</span><strong id="go-score">0</strong></div>
+        <div class="cinematic-stat"><span>👑 Best Score</span><strong id="go-best">0</strong></div>
+        <div class="cinematic-stat"><span>📏 Distance</span><strong id="go-dist">0m</strong></div>
+      </div>
+      <div class="cinematic-rank" id="go-rank"></div>
+      <div class="cinematic-buttons">
+        <button class="btn-play glowing-btn" id="btn-restart-go">🔄 PLAY AGAIN</button>
+        <button class="btn-ghost glowing-btn" id="btn-home-go">🏠 HOME</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toasts"></div>
+
+  <!--
+  CHARACTER THEME AUDIO  (16831 character only)
+  The audio file lives in the project root folder.
+  preload="auto" fetches it before gameplay starts.
+  Volume=50%, loop=true, 2-second fade-in — managed by sound.js.
+-->
+  <audio id="char-theme-audio" src="HAWA_K_JAONKY.m4a.mp4" preload="auto" loop style="display:none"></audio>
+
+  <!--
+  GAME OVER SOUND  — plays once when the player loses.
+  Place the file in the project root as: Suii.mp4
+  Managed exclusively by Sound.playGameOver() in sound.js.
+-->
+  <audio id="suii-audio" src="suii.mp4" preload="auto" style="display:none"></audio>
+
+  <!-- SCRIPTS -->
+  <script src="js/storage.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/animation.js"></script>
+  <script src="js/controls.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/coins.js"></script>
+  <script src="js/powerups.js"></script>
+  <script src="js/obstacle.js"></script>
+  <script src="js/enemy.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+
+</html>
